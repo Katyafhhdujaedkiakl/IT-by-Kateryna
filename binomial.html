@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Бином Ньютона</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Разложение бинома Ньютона</h1>
+    <img src="global.jpg" alt="Глобальная сеть" width="300">
+    
+    <p>Введите значения:</p>
+    <input type="number" id="n" placeholder="n (степень)">
+    <input type="number" id="a" placeholder="a">
+    <input type="number" id="b" placeholder="b">
+    <button onclick="binomialExpansion()">Вычислить</button>
+    
+    <p id="result"></p>
+    
+    <nav>
+        <a href="index.html">Главная</a> |
+        <a href="pascal.html">Треугольник Паскаля</a> |
+        <a href="factorial.html">Факториал</a>
+    </nav>
+    
+    <script>
+        function factorial(num) {
+            return num <= 1 ? 1 : num * factorial(num - 1);
+        }
+
+        function C(n, k) {
+            return factorial(n) / (factorial(k) * factorial(n - k));
+        }
+
+        function binomialExpansion() {
+            let n = parseInt(document.getElementById("n").value);
+            let a = parseInt(document.getElementById("a").value);
+            let b = parseInt(document.getElementById("b").value);
+
+            if (isNaN(n) || isNaN(a) || isNaN(b) || n < 0) {
+                document.getElementById("result").textContent = "Введите корректные значения!";
+                return;
+            }
+
+            let expansion = "";
+            for (let k = 0; k <= n; k++) {
+                let coeff = C(n, k);
+                let termA = (n - k > 0) ? `a^${n-k}` : "";
+                let termB = (k > 0) ? `b^${k}` : "";
+                let term = coeff + (termA ? "*" + termA : "") + (termB ? "*" + termB : "");
+                expansion += term;
+                if (k < n) expansion += " + ";
+            }
+
+            document.getElementById("result").textContent = `(a+b)^${n} = ` + expansion;
+        }
+    </script>
+</body>
+</html>
